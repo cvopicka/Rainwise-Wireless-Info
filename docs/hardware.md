@@ -166,6 +166,8 @@ Sample (all 5 identical): `33 80 00 01 15 51 65 D4 00 00 01 3B 29 D6 E4 04 86 BD
 
 So the box doesn't just level-shift: its XBee receives at 9600 baud, and something in the box re-sends the same 32 bytes at **4800 baud, inverted**, on T2. The display needs exactly that. For the RAK receiver: send the plain 32-byte packet at 4800 8N1 and invert it with a transistor stage (the nRF52840's UART has no invert option, **verify**), which also lets the output swing to the level the display expects. The line's high level on adapter power is still unmeasured (the analyzer shows only high/low).
 
+**Likely cause of the original failure (hypothesis, verify):** the 9600 baud recorded for the receiver XBee came from the *busted* box's XBee (read on a breakout); the working box's XBee has never been read. Since the working box sends 4800 baud to the display, its XBee is probably set to `BD` = 2 (4800), with a one-transistor level shifter doing the inversion. If the busted box's XBee lost that setting (for example back to the 9600 default) after the power failure, the display would receive bytes at the wrong speed and show nothing, which matches the symptom (box light blinking, display blank). Test someday: set that XBee's `BD` to 2 in XCTU and put it back in the busted box. The RAK replacement doesn't depend on this.
+
 Design consequences (verify): a RAK replacement for the box must pass T4 through to the display, can take its own power from T1 (which gives it the display's battery backup during outages, though a RAK draws more than the XBee box, so the batteries would last less than the manual's 20 hours), and probably needs an inverter on its TX line to drive T2.
 
 ### Identifying the link with a meter
