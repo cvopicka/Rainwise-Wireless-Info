@@ -150,6 +150,8 @@ Follow-up readings (2026-11-20, owner, all to terminal 3):
 
 **T2 is the data line (box to display):** it moves only when the box is running (normal and b, and AC activity in c) and sits still when the box is unpowered (a). It rests near 0 V, so it is probably a logic-level signal that idles **low** (inverted compared with a UART, whose idle is high); **verify** with a capture. Its peak can't be higher than the box's supply (T1): about 8.2 V on the adapter, 5.45 V on batteries.
 
+**First capture attempt (2026-11-21, owner; display on batteries):** a 470 Ω + 1 kΩ + 470 Ω divider from T2 to T3 (about 1.9 kΩ load) **stopped the box**: its light stopped flashing while the divider was connected and resumed when it was removed. With the divider on: T1 5.19 V (down from 5.45 V), T4 0.67 V, divider midpoint 0.6-25 mV; the logic analyzer saw a flat line. A meter (about 10 MΩ) on T2 doesn't disturb it. So T2 is not a strong push-pull output: either the box drives it weakly, or the box also reads T2 (a signal from the display?) (**verify**). Any probe on T2 must be high impedance (series resistor into the analyzer, or a divider of about 100 kΩ or more), and a RAK replacement must not load the line either.
+
 Design consequences (verify): a RAK replacement for the box must pass T4 through to the display, can take its own power from T1 (which gives it the display's battery backup during outages, though a RAK draws more than the XBee box, so the batteries would last less than the manual's 20 hours), and probably needs an inverter on its TX line to drive T2.
 
 ### Identifying the link with a meter
