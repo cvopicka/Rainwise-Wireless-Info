@@ -17,6 +17,7 @@ Private, machine-specific details (IP addresses, elevation, location, radio netw
 | --- | --- |
 | `README.md` | Overview, byte map, tools, test plan (public) |
 | `docs/nas-service.md` | NAS logging service: data flow, settings, tables, TrueNAS install/update, example SQL (daily rain etc.), troubleshooting |
+| `docs/oracle-capture.md` | Standalone logic-analyzer procedure for the Oracle T2 data line (owner copies it to the laptop): install, permissions, divider, safety, results sheet |
 | `docs/parts.md` | Parts list: item names as on the seller's site, qty bought vs used, price paid, links, project total (owner wants prices kept) |
 | `docs/protocol.md` | Field notes / evidence per byte, raw samples, XML snapshot, sea-level pressure |
 | `docs/hardware.md` | XBee config, RJ11 display link, LoRa plan and options, wiring diagrams, FCC notes |
