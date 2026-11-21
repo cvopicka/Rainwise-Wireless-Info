@@ -152,6 +152,20 @@ Follow-up readings (2026-11-20, owner, all to terminal 3):
 
 **First capture attempt (2026-11-21, owner; display on batteries):** a 470 Ω + 1 kΩ + 470 Ω divider from T2 to T3 (about 1.9 kΩ load) **stopped the box**: its light stopped flashing while the divider was connected and resumed when it was removed. With the divider on: T1 5.19 V (down from 5.45 V), T4 0.67 V, divider midpoint 0.6-25 mV; the logic analyzer saw a flat line. A meter (about 10 MΩ) on T2 doesn't disturb it. So T2 is not a strong push-pull output: either the box drives it weakly, or the box also reads T2 (a signal from the display?) (**verify**). Any probe on T2 must be high impedance (series resistor into the analyzer, or a divider of about 100 kΩ or more), and a RAK replacement must not load the line either.
 
+**Capture (2026-11-21, owner; display on batteries; `captures/Oracle_t2_battery_20261121.sr`):** analyzer CH0 on T2 through 470 Ω + 1 kΩ + 470 Ω **in series** (no resistor to ground), analyzer GND on T3. With no load on T2 the box kept running. Result, decoded from the raw samples:
+
+| Item | Value |
+| --- | --- |
+| Line idle | **Low** (inverted compared with a normal UART) |
+| Bit time | 207-208 µs → **4800 baud** (not the XBee's 9600) |
+| Framing | 8N1, LSB first, after inverting; 0 framing errors in 160 bytes |
+| Packet | **32 bytes, identical to the XBee packet**: `33 80 00` header, CRC-16/XMODEM valid on all 5 |
+| Burst | 66.25 ms per packet (32 × 10 bits × 208 µs), one every 2.000 s |
+
+Sample (all 5 identical): `33 80 00 01 15 51 65 D4 00 00 01 3B 29 D6 E4 04 86 BD 00 02 CD 02 B6 00 00 00 00 00 00 00 53 A3` = 27.7 °F, 81 %, 26.068 inHg station pressure, 0 mph, 315°, rain counter 41 (check byte D6 = 255 − 41), station 6.83 V.
+
+So the box doesn't just level-shift: its XBee receives at 9600 baud, and something in the box re-sends the same 32 bytes at **4800 baud, inverted**, on T2. The display needs exactly that. For the RAK receiver: send the plain 32-byte packet at 4800 8N1 and invert it with a transistor stage (the nRF52840's UART has no invert option, **verify**), which also lets the output swing to the level the display expects. The line's high level on adapter power is still unmeasured (the analyzer shows only high/low).
+
 Design consequences (verify): a RAK replacement for the box must pass T4 through to the display, can take its own power from T1 (which gives it the display's battery backup during outages, though a RAK draws more than the XBee box, so the batteries would last less than the manual's 20 hours), and probably needs an inverter on its TX line to drive T2.
 
 ### Identifying the link with a meter
