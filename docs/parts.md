@@ -100,7 +100,7 @@ Not bought yet; links and prices get filled in when ordered. Bought as kits so t
 | BSS138 4-channel logic level shifter modules | If the Oracle line turns out to be 5 V logic | |
 | USB-C PD trigger board, 9 V (fixed or jumper-set) | Oracle box USB-C input | A spare is useful |
 | Panel-mount 5.5 × 2.1 mm DC barrel jack, center positive | Oracle box barrel input (original adapter) | |
-| RJ11 keystone jack, 6P4C or 6P6C (phone, not RJ45) | Oracle box connection to the display cable; snaps into a printed keystone cutout | Usually punch-down terminals: check that a punch tool is included, else add a 110 punch-down tool. Keeps the screw-terminal jack free as a test tool |
+| RJ11 (6P6C) breakout board with screw terminals and mounting holes | Oracle box connection to the display cable; screws to heat-set inserts behind a wall cutout | Owner prefers screw terminals. 6P6C takes the 4-wire plug on its middle four contacts; match T1-T4 by continuity. Alternative: RJ11 keystone (punch-down). Keeps the screw-terminal test jack free |
 | Breadboard + jumper wires | Bench trials before soldering | Skip if on hand |
 | Countersunk neodymium magnet (size to match case-mag.stl; **verify** from the model) | Oracle receiver box, if based on the case-mag variant (sticks to a metal surface) | Optional |
 | 0.187" piggyback Faston terminals | Station battery tap | |
