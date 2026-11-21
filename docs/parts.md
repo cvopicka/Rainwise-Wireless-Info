@@ -100,7 +100,7 @@ Not bought yet; links and prices get filled in when ordered. Bought as kits so t
 | BSS138 4-channel logic level shifter modules | If the Oracle line turns out to be 5 V logic | |
 | USB-C PD trigger board, 9 V (fixed or jumper-set) | Oracle box USB-C input | A spare is useful |
 | Panel-mount 5.5 × 2.1 mm DC barrel jack, center positive | Oracle box barrel input (original adapter) | |
-| RJ11 (6P6C) breakout board with screw terminals and mounting holes | Oracle box connection to the display cable; screws to heat-set inserts behind a wall cutout | Owner prefers screw terminals. 6P6C takes the 4-wire plug on its middle four contacts; match T1-T4 by continuity. Alternative: RJ11 keystone (punch-down). Keeps the screw-terminal test jack free |
+| [5PCS RJ11 6P4C CAT3 Telephone Keystone Jack with 4Pin Screw Terminal][rj11-keystone] (Jienk JT721), $8.99 per 5 | Oracle box connection to the display cable; snaps into a printed keystone cutout | Planned pick: screw terminals (no punch tool). Match terminals 1-4 to T1-T4 by continuity before connecting. Alternative: [Cermant RJ12 6P6C breakout board][rj11-pcb] ($14.49 per 5; compact, soldered header, pinout reported mirrored). Keeps the screw-terminal test jack free |
 | Breadboard + jumper wires | Bench trials before soldering | Skip if on hand |
 | Countersunk neodymium magnet (size to match case-mag.stl; **verify** from the model) | Oracle receiver box, if based on the case-mag variant (sticks to a metal surface) | Optional |
 | 0.187" piggyback Faston terminals | Station battery tap | |
@@ -144,6 +144,8 @@ One line per order.
 - SparkFun: [BOB-08276][bob-08276], [PRT-10112][prt-10112], [PRT-00115][prt-00115], [PRT-10158][prt-10158], [DEV-15096][dev-15096]
 
 [rak-kit]: https://www.amazon.com/dp/B0DFMMTQZM
+[rj11-keystone]: https://www.amazon.com/dp/B0DZ29M2RF
+[rj11-pcb]: https://www.amazon.com/dp/B0F28NPKXM
 [nas-case]: https://www.printables.com/model/714895-rak19003-meshtastic-phone-backpack-case
 [cc-by]: https://creativecommons.org/licenses/by/4.0/
 [buck]: https://www.amazon.com/dp/B076P4C42B
