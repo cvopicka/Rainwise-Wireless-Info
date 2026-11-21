@@ -3,7 +3,7 @@
 Firmware for the XBee replacement planned in [docs/hardware.md](../docs/hardware.md#lora-replacement-plan). One sketch, two roles:
 
 - **Station:** reads the station's 32-byte packets at **115200** 8N1 on the J7 header UART (RX0; the station XBee's `BD` = 7; see [XBee configuration](../docs/hardware.md#xbee-configuration)), checks header and CRC, and transmits each valid packet unchanged. It stands in for the XBee's pin-sleep handshake (CTS follows SLEEP_RQ), reports its own health over the air once a minute, and accepts handshake-mode changes over the air, so a wrong guess about the station's controller doesn't mean another ladder trip.
-- **Receiver:** receives LoRa packets, checks length, header and CRC, and writes the 32 raw bytes to USB and to the J7 header UART (TX0) at 9600 8N1. That's the same byte stream an XBee in transparent mode (`AP` = 0) delivers, so `rainwise_logger.py` and the NAS service can read it as is.
+- **Receiver:** receives LoRa packets, checks length, header and CRC, and writes the 32 raw bytes to USB and to the J7 header UART (TX0) at **4800 8N1** by default (the Oracle display's speed, captured 2026-11-21; 9600 selectable with `B`). That's the same 32 bytes an XBee in transparent mode (`AP` = 0) delivers, so `rainwise_logger.py` and the NAS service can read it as is.
 
 | File | What |
 | --- | --- |
@@ -57,7 +57,9 @@ From RAK's core ([RAK-nRF52-Arduino][rak-core], `variants/WisCore_RAK4631_Board/
 | Station SLEEP_RQ in / CTS out | 13 / 14 | RAK19003 header J6 SDA / SCL, used as plain GPIO (I2C isn't used). The RAK19003's other IO pins are only on its board-to-board connectors ([RAK19003 datasheet][rak19003]) |
 | Green LED | 35 | Blinks once per packet; fast blink = radio failed to start |
 
-The J7 UART runs at `STATION_UART_BAUD` (115200) in the station role and `RECEIVER_UART_BAUD` (9600) in the receiver role.
+The J7 UART runs at `STATION_UART_BAUD` (115200) in the station role. In the receiver role it runs at `RECEIVER_BAUD_DISPLAY` (4800) unless the board's saved setting picks `RECEIVER_BAUD_ALT` (9600): in text mode press `B` twice to switch, and `i` shows the current speed.
+
+**Oracle display output.** The Oracle's receiver box sends the display the same 32-byte packet at 4800 8N1, **inverted** (line idles low), on terminal T2 of the phone cable ([docs/hardware.md](../docs/hardware.md#what-the-oracle-manual-says)). The nRF52840's UART can't invert its output ([Nordic – nRF52840 UARTE][nrf-uarte]: the CONFIG register has only flow control, parity and stop bits), so a one-transistor inverter goes between J7 TX0 and T2. It also sets the voltage the display sees. Its parts and values wait for the resistor and transistor kits and the measurement of T2's high level on adapter power (**verify**). T2 must not be loaded: a 1.9 kΩ load to ground stopped the original box.
 
 **Station handshake.** The station XBee uses pin sleep (`SM` = 1): SLEEP_RQ (socket pin 9) high = sleep, low = awake, and the XBee answers with CTS (pin 12) low when ready ([Digi pin sleep][xbee-pinsleep]). The station role reads SLEEP_RQ on J6 SDA and drives CTS on J6 SCL. SLEEP_RQ has a pull-up, like the XBee's own inputs. Three modes, changeable over the air and remembered across power cycles (stored in the nRF52's internal flash):
 
@@ -84,7 +86,7 @@ Every message on the air starts with a 2-byte **station ID**, like the XBee's PA
 
 **Listening to several stations (a logger such as the NAS).** A per-board setting, saved in flash like the rain fix: in text mode press `A` twice. The receiver then also passes other stations' weather packets to USB, each tagged with its own ID, so one NAS database can log several stations (filter on `station_id`). The display output, the rain fix and commands stay with the board's own station. The stations must share the receiver's frequency. Press `A` twice again to go back to its own station only.
 
-`i` prints the board's settings: station ID, frequency, SF, listen-all, rain fix, packet counts and the last other station heard.
+`i` prints the board's settings: station ID, frequency, SF, listen-all, rain fix, J7 output speed, packet counts and the last other station heard.
 
 **Testing with a second station on the bench:** flash a spare board as a station with another ID, which overrides the one in `local_config.h`:
 
@@ -117,7 +119,7 @@ Commands, typed in a receiver's text mode: `0` / `1` / `2` set the handshake mod
 
 **Power save (station, remote setting, off by default).** In power save the station listens for commands only for 0.5 s after each of its own transmissions and puts the SX1262 to sleep (settings kept) the rest of the time, and its main loop pauses 1 ms per pass so the nRF52 can sleep between events. Receivers send commands right after hearing the station, and a command takes about 80 ms on air, so they arrive inside that window. Station data and the handshake pins are still serviced about every millisecond (the UART receives by interrupt into a 64-byte buffer that takes about 5.5 ms to fill at 115200). Weather packets are sent exactly as before. The setting is saved in flash and shown in the status message (`power save on/off`) and by `i` on a receiver (as last reported). Expected saving, from datasheets and **not yet measured**: the radio receives about 25 % of the time instead of all the time (SX1262 receive about 5 mA, sleep about 1 µA ([Semtech SX1262][sx1262])), and the processor sleeps between events. Measure the station's current in both modes before deciding which to install with. Bench test 2026-11-15: 51 replayed packets, 51 good, 0 dropped, commands confirmed on the first try; with the station idle a command was confirmed on the second send, right after the next status message; the handshake pins (bench step 6 repeated with power save on) followed SLEEP_RQ at once, as in normal mode. A later "auto" setting (power save when the battery, byte 15, drops below a threshold) is planned once overnight battery readings are in.
 
-Receiver settings keys: `i` this board's settings, `A` listen to all stations on/off (previous section), `r` rain report, `R` rain resync, `F` rain fix on/off (next section). `A`, `R`, `F` and `P` must be pressed twice within 5 s.
+Receiver settings keys: `i` this board's settings, `A` listen to all stations on/off (previous section), `B` J7 output 4800/9600 baud, `r` rain report, `R` rain resync, `F` rain fix on/off (next section). `A`, `B`, `R`, `F` and `P` must be pressed twice within 5 s.
 
 All boards of a station need the same key and station ID in `rainwise_lora/local_config.h` (copy `local_config.h.example`; generate a key with `python3 -c "import secrets; print(hex(secrets.randbits(32)))"`). Without the file, the station ignores commands and receivers refuse to send them; the status message says "commands OFF".
 
@@ -194,7 +196,7 @@ Flash one board as **station** (S) and three as **receivers** (R1-R3), choosing 
 1. **First link.** Run `pio device monitor -p <R1 port>` and press `d` to switch R1 to text mode. In a second terminal, from the repo root, run `python lora/replay_packets.py <S port> rainwise_log.csv`. R1 should print an `ok` line with RSSI and SNR every 2 s, and the `bad` count should stay at 0.
 2. **Logger end to end.** Put R1 back in raw mode (`d` again, or unplug and replug), close the monitor, and run `python rainwise_logger.py --port /dev/ttyACM1 --no-xml` on it. The rows should match the replayed CSV.
 3. **Several receivers.** R2 and R3 should count the same packets as R1 at the same time.
-4. **J7 UART output.** Connect a 3.3 V USB-serial adapter's RXI to R1's J7 TX0 and GND, open it at 9600 8N1, and check that the same 32-byte packets come out. This is the output that will feed the Oracle line driver or a local XBee.
+4. **J7 UART output.** Connect a 3.3 V USB-serial adapter's RXI to R1's J7 TX0 and GND, open it at 4800 8N1 (or 9600 if `B` was set), and check that the same 32-byte packets come out. This is the output that will feed the Oracle through the inverter.
 5. **Live station data (optional).** If you have a 3.3 V XBee breakout whose DOUT pin you can reach, wire XBee DOUT to S's J7 RX0 and connect the grounds. S then relays the live station packets over LoRa. A receiver-configured XBee outputs at **9600**, so build S with `STATION_UART_BAUD` set to 9600 for this test. Check that both sides are 3.3 V logic first (**verify**).
 6. **Status and commands, no station needed.** With S running and R1 in text mode, a status line should appear every minute (`SLEEP_RQ high (asleep)` with nothing connected, because of the pull-up). Briefly connect S's J6 SDA to GND with a jumper: SLEEP_RQ shows `low (awake)`, and removing the jumper counts one wake. Type `1`, `2`, `0` on R1 and check that each reply shows the new mode and command number; measure J6 SCL (CTS) with the VTVM: low in cts-low, following SDA in mirror, and about 3.3 V in released, because the RAK19003 has a pull-up on SCL (measured 4.66 kΩ to J6 VDD; it is an I²C line). J7 pin 2 (TX0, ON/SLEEP) is the opposite: about 3.3 V in cts-low, floating in released, and in mirror 0 V with SDA open (asleep) and 3.3 V with SDA jumpered to GND (awake). Power-cycle S and check that the mode was remembered.
 7. **Rain fix.** On the receiver that will feed the Oracle, press `F` twice (rain fix on), then run `python lora/replay_packets.py ports/station rainwise_log.csv --tip-every 3 --restart-after 20`. That adds a fake tip every 3 packets and, after 20 packets, pauses 40 s and starts the counter again at 0. In that receiver's text mode the `rain raw->out` numbers should go up together, then after the pause the raw counter drops to 0 while the out counter carries on without a jump. `r` on another receiver should show `station restarts seen 1`. Then try `R` twice and check that the out counter equals the raw one again. Last, check the J7 UART bytes with the 3.3 V USB-serial adapter (step 4): byte 13 is the out counter, and the CRC must be valid.
@@ -236,7 +238,7 @@ Five signal wires plus power. The breakout ([SparkFun BOB-08276][sf-xbee-bob]) p
 | --- | --- | --- |
 | J7 plug | BOOT | **empty** |
 | J7 plug | GND | **black** (ground) |
-| J7 plug | TX0 | **white** (data out to the Oracle or IP-100, 9600 8N1) |
+| J7 plug | TX0 | **white** (data out, 4800 8N1 by default; to the Oracle through the inverter) |
 | J7 plug | RX0 | **empty** |
 
 J6 is not used on a receiver. Black and white sit in the same positions as on the station's J7 plug. Where they land at the Oracle's receiver box and the IP-100 depends on tasks 3 and 4 (pinouts and logic level not yet known; the Oracle link may be 5 V logic, **verify**).
@@ -328,6 +330,7 @@ If anything is wrong and can't be fixed from indoors, the fallback is to put the
 - [RadioLib – SX1262 class reference][radiolib-sx1262]: `begin()` parameters (frequency, bandwidth, SF, CR, sync word, power, preamble, TCXO voltage).
 - [RAKwireless – RAK-nRF52-Arduino core][rak-core]: board support; `variant.h` gives the UART, LED and default SPI pins.
 - [Meshtastic – RAK4631 variant.h][mesh-variant]: SX1262 pins, power-enable pin 37, DIO2 RF switch, 1.8 V TCXO.
+- [Nordic – nRF52840 UARTE][nrf-uarte]: the UART's CONFIG register (flow control, parity, stop bits; no output inversion).
 - [RAKwireless – RAK19003 datasheet][rak19003]: 5 V input limits, J6/J7 pin order (its J7 labels RX1/TX1 are from rev B).
 - [RAKwireless forum – RAK4631 on 19003/19007 serial configuration][rak-forum-uart] and [Meshtastic issue #2267][mesh-2267]: RAK19003 rev D and later bring RX0/TX0 (pins 19/20, `Serial2`) out on J7.
 - [SparkFun – Qwiic][qwiic]: the I²C wire color convention (black GND, red power, blue SDA, yellow SCL) borrowed for the J6 wires.
@@ -351,6 +354,7 @@ If anything is wrong and can't be fixed from indoors, the fallback is to put the
 - [Bor et al. 2016, "Do LoRa Low-Power Wide-Area Networks Scale?"][bor2016]: LoRa collisions and the capture effect.
 - [pyserial][pyserial]
 
+[nrf-uarte]: https://docs.nordicsemi.com/bundle/ps_nrf52840/page/uarte.html
 [radiolib-sx1262]: https://jgromes.github.io/RadioLib/class_s_x1262.html
 [rak-core]: https://github.com/RAKWireless/RAK-nRF52-Arduino
 [mesh-variant]: https://github.com/meshtastic/firmware/blob/master/variants/nrf52840/rak4631/variant.h

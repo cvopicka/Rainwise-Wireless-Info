@@ -10,8 +10,9 @@
                    every minute and accepts handshake-mode commands over the
                    air, so the station can be diagnosed without a ladder trip.
     ROLE_RECEIVER  receives LoRa packets, checks length, header and CRC, and
-                   writes the 32 raw bytes to USB and the J7 UART at 9600 8N1, the
-                   same byte stream an XBee in transparent mode (AP=0) gives.
+                   writes the 32 raw bytes to USB and the J7 UART (4800 8N1 by
+                   default, the Oracle display's speed; 9600 selectable), the
+                   same bytes an XBee in transparent mode (AP=0) gives.
                    In text mode it shows station status and sends commands.
                    Optional per-board "rain fix" (saved setting) keeps the
                    rain counter on the J7 UART continuous across station restarts,
@@ -89,10 +90,16 @@
 #define ON_SLEEP_PIN HDR_TX_PIN
 #endif
 
-// J7 UART speed per role: the station MCU talks to its XBee at 115200 (BD=7);
-// the receiver XBees output 9600 (BD=3) to the display and IP-100.
+// J7 UART speed per role: the station MCU talks to its XBee at 115200 (BD=7).
+// Receivers: the Oracle's receiver box sends the display the same 32-byte packet
+// at 4800 8N1, inverted (idle low); captured 2026-11-21 (docs/hardware.md). So
+// 4800 is the default J7 speed; 9600 (the XBee breakout we first read, BD=3) is
+// a saved per-board option (key B). The nRF52840 UARTE can't invert its output,
+// so the inversion and the display's voltage level come from a one-transistor
+// stage between J7 TX0 and the display's T2 line (verify on the bench).
 #define STATION_UART_BAUD 115200
-#define RECEIVER_UART_BAUD 9600
+#define RECEIVER_BAUD_DISPLAY 4800
+#define RECEIVER_BAUD_ALT 9600
 
 // The core's default SPI is wired to the WisBlock IO slot, not the radio,
 // so the SX1262 gets its own bus on the unused SPIM2 peripheral.
@@ -740,7 +747,8 @@ uint8_t stationPower = 0xFF;  // power save as last reported by the station (0xF
 //   without a gap, more than RAIN_MAX_TIPS in one packet is a restart (10 tips
 //   in about 2 s would be 18 in/h).
 // The counter is saved in flash, so a power cut doesn't make a jump either.
-const char *const RX_CONFIG_FILE = "/rxcfg";  // bit0: rain fix on, bit1: listen to all stations
+const char *const RX_CONFIG_FILE = "/rxcfg";  // bit0: rain fix on, bit1: listen to all stations,
+                                              // bit2: J7 at 9600 instead of 4800
 const char *const RAIN_FILE = "/rainout";
 const uint32_t RAIN_GAP_MS = 30000;
 const uint8_t RAIN_MAX_TIPS = 10;
@@ -756,6 +764,9 @@ bool listenAll = false;
 void saveRxConfig();
 
 bool rainFix = false;
+// J7 output speed: false = 4800 (Oracle display, default), true = 9600. Saved.
+bool j7Alt = false;
+uint32_t j7Baud() { return j7Alt ? RECEIVER_BAUD_ALT : RECEIVER_BAUD_DISPLAY; }
 uint8_t rainOut = 0;        // counter sent to the display
 bool rainOutValid = false;  // false until the first packet sets it
 bool rainBaseline = false;  // a station counter has been seen since boot
@@ -956,7 +967,7 @@ void sendCommandIfDue(bool justHeard) {
   radio.startReceive();
 }
 
-void saveRxConfig() { saveByte(RX_CONFIG_FILE, (rainFix ? 1 : 0) | (listenAll ? 2 : 0)); }
+void saveRxConfig() { saveByte(RX_CONFIG_FILE, (rainFix ? 1 : 0) | (listenAll ? 2 : 0) | (j7Alt ? 4 : 0)); }
 
 void printSettings() {
   Serial.print("this board: station ID ");
@@ -969,6 +980,9 @@ void printSettings() {
   Serial.print(listenAll ? "ALL stations" : "own station only");
   Serial.print(", rain fix ");
   Serial.print(rainFix ? "on" : "off");
+  Serial.print(", J7 output ");
+  Serial.print(j7Baud());
+  Serial.print(" baud");
   Serial.print(", commands ");
   Serial.print(COMMANDS_ENABLED ? "on" : "OFF");
   Serial.print(", station power save ");
@@ -1030,7 +1044,8 @@ void handleKey(char k) {
     if (debugText)
       Serial.println("text mode: 0/1/2 set station handshake, s = status, i = this board's settings, "
                      "r = rain report, R = rain resync, F = rain fix on/off, "
-                     "A = listen to all stations on/off, P = station power save on/off, d = raw");
+                     "A = listen to all stations on/off, P = station power save on/off, "
+                     "B = J7 output 4800/9600 baud, d = raw");
   } else if (!debugText) {
     return;
   } else if (k >= '0' && k <= '2') {
@@ -1082,6 +1097,19 @@ void handleKey(char k) {
                                : "press P again within 5 s to turn station power save OFF"))
       return;
     queueCommand(CMD_SET_POWER, target);
+  } else if (k == 'B') {
+    if (!confirmed('B', j7Alt ? "press B again within 5 s to set the J7 output to 4800 baud "
+                                "(Oracle display speed)"
+                              : "press B again within 5 s to set the J7 output to 9600 baud "
+                                "(the Oracle display needs 4800)"))
+      return;
+    j7Alt = !j7Alt;
+    saveRxConfig();
+    HDR_SERIAL.end();
+    HDR_SERIAL.begin(j7Baud());
+    Serial.print("J7 output ");
+    Serial.print(j7Baud());
+    Serial.println(" baud (saved)");
   } else if (k == 'i') {
     printSettings();
   }
@@ -1096,10 +1124,11 @@ void setup() {
   if (loadByte(RX_CONFIG_FILE, cfg)) {
     rainFix = cfg & 1;
     listenAll = cfg & 2;
+    j7Alt = cfg & 4;
   }
   rainOutValid = loadByte(RAIN_FILE, rainOut);
   Serial.begin(115200);  // USB CDC to the NAS/PC: raw packets, like the XBee breakout
-  HDR_SERIAL.begin(RECEIVER_UART_BAUD);  // J7 TX0 -> display / IP-100
+  HDR_SERIAL.begin(j7Baud());  // J7 TX0 -> display (via inverter) / IP-100
   setupRadio();
   int16_t state = radio.startReceive();
   if (state != RADIOLIB_ERR_NONE) fail("startReceive", state);

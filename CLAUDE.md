@@ -33,7 +33,7 @@ Quick checks: `python rainwise_logger.py --test` (CRC check value 0x31C3 and sam
 
 ## Protocol summary (details in README and docs/protocol.md)
 
-- 9600 8N1, 32-byte packets, header `33 80 00`, CRC-16/XMODEM over bytes 1-30 stored big-endian in 31-32.
+- XBee breakout 9600 8N1 (station side 115200); **Oracle display link: same 32 bytes at 4800 8N1, inverted (idle low) on T2**, captured 2026-11-21. 32-byte packets, header `33 80 00`, CRC-16/XMODEM over bytes 1-30 stored big-endian in 31-32.
 - Packet every ~2 s; wind speed/direction and rain are live, temp/humidity/pressure/voltages update once a minute.
 - Confirmed: temp (4-5, signed, F x10), humidity (6), station pressure (7-8, inHg x1000), wind speed (9-10, mph x10), wind dir (11-12), rain tip counter (13, 0.01 in/tip, wraps at 256), check byte (14 = 255 - byte 13), byte 15 = IP-100 "station volts" (~0.0291 x value + 0.20).
 - Partly known: byte 16 bit 0 = probable low-voltage flag; bytes 17-18 16-bit low-byte-first, unknown.
@@ -56,7 +56,7 @@ Replace the station transmitter and every receiver with RAKwireless RAK4631 (US9
 
 1. Done 2026-10-29 and 2026-11-08 (station XBee settings above, all read).
 2. Night multimeter reading of the station battery vs byte 15 (and a warm-afternoon one). First reading 2026-10-29 ~17:36: 6.92 V vs byte 15 ≈ 6.98-7.01 V. Daytime discharge test 2026-11-07: byte 15 matches the meter within its ±0.19 V tolerance (RadioShack 22-807, ±1.5 % +0.2 % FS); too coarse to test temperature drift; red LED on main board blinks every 2 s (matches packet rate, also in daylight 2026-11-08; likely activity light, verify); rain counter (byte 13) resets to 0 on power-up (docs/protocol.md).
-3. Identify the Oracle black box -> display RJ11 link (power, RS-485, RS-232 or TTL) with a meter, then capture it. Table in docs/hardware.md "Identifying the link with a meter".
+3. Done 2026-11-21: Oracle link = T4 9 V to display, T1 supply back to box, T3 GND, T2 data (4800 8N1 inverted, same 32-byte packet; must not be loaded). Receiver firmware J7 default 4800 (`B` = 9600). Open: transistor inverter design, T2 high level on adapter power (needs ~100 kOhm divider from the kit).
 4. Measure the IP-100 RJ11 port (nothing plugged in); only plug the black box in if pinouts match. Check whether the IP-100's internal radio is a socketed XBee.
 5. Which handshake lines the station controller uses: answered by the station firmware's status messages once installed (logic analyzer arrived 2026-11-13: HiLetgo 24 MHz 8-channel, FX2-based, PulseView/sigrok; inputs 0-5 V only, no protection; useful for the indoor captures in task 3). Field visits are costly: do fiddly work indoors and prefer firmware/remote diagnostics over ladder trips.
 6. Calibrate sea-level pressure offset against the nearest airport METAR at :53 on calm days; confirm elevation with GPS.
