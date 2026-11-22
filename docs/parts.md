@@ -67,6 +67,7 @@ Not bought for this project, so not counted in the total, but you need them to b
 | PC with free USB ports | Flashing and monitoring the boards, logging | Two or three boards at a time is enough for every bench test |
 | M3 screws, nuts and threaded heat-set inserts | Printed enclosures (case-mag magnet mount, lids, brackets) | Inserts on hand in two sizes (knurl OD × length): 5.65 × 3.85 mm and 5.8 × 6.66 mm |
 | Jumper wires (breadboard / DuPont) | Bench hookups | |
+| Crimp tool for insulated terminals | Piggyback Fastons on the station battery tap | |
 | Calipers | Measuring parts for the printed enclosures | |
 | 3D printer (here an Elegoo Neptune 4 Pro) | Receiver enclosures | Several fit-test revisions per design are normal |
 | Duplex (splitter) phone adapter | Measuring the Oracle link with the display still connected | |
@@ -76,6 +77,8 @@ Not bought for this project, so not counted in the total, but you need them to b
 | Hookup wire, five colors plus red | Station harness (green, black, blue, yellow, white; red for +5 V) | Colors in [lora/README.md](../lora/README.md) |
 | Kapton or electrical tape | Insulating the underside of the station breakout from the station board | |
 | Filament: PLA for indoor boxes, PETG or ASA for anything near the station or in sun | Enclosures | |
+| Heat-shrink tubing | Insulating solder joints (battery tap, barrel jack pigtail, inverter) | |
+| Perfboard (here RadioShack "dual printed circuit board", solderable holes) | Final soldered inverter and diode OR-ing in the Oracle box | |
 | Cable ties and peelable silicone | Strain relief; holding the XH plugs in (XH has no latch) | |
 | **Cables and power** | | |
 | USB-C **data** cables, one per board on the PC | Flashing and monitoring | A charge-only cable powers the board but the PC never sees it |
