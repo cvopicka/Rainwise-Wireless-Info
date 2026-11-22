@@ -97,7 +97,6 @@ Not bought yet; links and prices get filled in when ordered. Bought as kits so t
 | Resistor assortment, 1/4 W | Analyzer input divider, inverter, pull-ups | |
 | Transistor + diode assortment (2N3904/2N2222, 1N4148) | Probable inverter to drive the Oracle's data line (T2 idles low, **verify** with a capture) | |
 | Schottky diodes, 1 A or more (e.g. 1N5819) | Oracle box: OR-ing the barrel and USB-C 9 V inputs so two plugged-in supplies can't feed each other | About 0.3-0.5 V drop |
-| BSS138 4-channel logic level shifter modules | If the Oracle line turns out to be 5 V logic | |
 | USB-C PD trigger board, 9 V (fixed or jumper-set) | Oracle box USB-C input | A spare is useful |
 | Panel-mount 5.5 × 2.1 mm DC barrel jack, center positive | Oracle box barrel input (original adapter) | |
 | [5PCS RJ11 6P4C CAT3 Telephone Keystone Jack with 4Pin Screw Terminal][rj11-keystone] (Jienk JT721), $8.99 per 5 | Oracle box connection to the display cable; snaps into a printed keystone cutout | Planned pick: screw terminals (no punch tool). Match terminals 1-4 to T1-T4 by continuity before connecting. Alternative: [Cermant RJ12 6P6C breakout board][rj11-pcb] ($14.49 per 5; compact, soldered header, pinout reported mirrored). Keeps the screw-terminal test jack free |
