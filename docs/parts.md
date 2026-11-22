@@ -56,7 +56,7 @@ The existing Rainwise equipment this project works with. Bought before the proje
 | CUI wall adapter for the Oracle's receiver box | SMI6B-9-4-P5R | Powers the receiver box, and the Oracle through the phone cable | 9 V DC, 0.66 A, regulated switching supply, center positive (label); 5.5 x 2.1 mm right-angle plug (P5R suffix; measured about 5.5 mm outside, 2.0-2.1 mm hole) ([Mouser – SMI6B series][smi6b]) |
 | [MK-III, SLA Battery][rw-battery] (Duracell Ultra 6V 5AH AGM SLA, F1 terminals) | 600997 | Station battery, charged by the 0.6 W solar panel | F1 = 0.187" quick-disconnect tabs: the RAK's power tap uses 0.187" piggyback Fastons |
 
-**Older unit (second station, not yet part of the LoRa replacement).** About 15 years older than the MK-III-LR and no longer listed by Rainwise, so there are no links. Also not counted. As recalled, every indoor device has its own external receiver; this unit is at another site, so the details wait for a visit.
+**Older unit (second station, not yet part of the LoRa replacement).** About 15 years older than the MK-III-LR and no longer listed by Rainwise, so there are no links. Also not counted. As recalled, every indoor device has its own external receiver. It has no Oracle display (one was available as an option but never bought); this unit is at another site, so the details wait for a visit.
 
 | Item | Role | Notes |
 | --- | --- | --- |
