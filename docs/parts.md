@@ -24,7 +24,7 @@ These end up installed: the station transmitter and its adapter, and the receive
 | [BOJACK 10 Values 250 Pcs A1015 BC327 BC337 C1815 S8050 S8550 2N2222 2N2907 2N3904 2N3906 PNP NPN Power General Purpose Transistors Assortment Kit][transistor-kit] | 1 kit | 1 × 2N3904 | $8.99 | Amazon | Oracle box: inverter driving the display's data line (T2) | Reviews report occasional mislabeled or bad parts: check the 2N3904 with the meter's diode test before soldering |
 | [BOJACK 14 Value 240 pcs Diode Assortment Kit][diode-kit] (rectifier, fast recovery, Schottky, switching) | 1 kit | 2 × 1N5819 | $9.99 | Amazon | Oracle box: diode OR-ing of the barrel and USB-C 9 V inputs | 20 × 1N5819, 40 × 1N4148, plus 1N4001-4007, 1N5817, 1N5822 for future projects |
 | [BOJACK 50 Values 1350 Pcs Resistor Kit 0 Ohm-5.6M Ohm with 1% 1/4W Metal Film Resistors Assortment][resistor-kit] | 1 kit | a few | $12.99 | Amazon | Oracle box inverter; T2 level dividers | Thin leads; color bands hard to read on blue bodies, so keep values in their labeled bags |
-| VANTRONIK Waterproof Mini Inline Fuse Holder 18 Gauge 12-inch Long 5 Pack (link **TBD**) | 1 pack (5) | 1 | $5.19 per pack | Amazon | Station battery tap: fuse on the + lead | ATM mini blade, IP65 cap, 18 AWG tinned copper; fuses not included. Rated −20 to 80 °C: don't flex the wire in deep cold (**verify** over a winter) |
+| [VANTRONIK Waterproof Mini Inline Fuse Holder 18 Gauge 12-inch Long 5 Pack (fits ATM small blade fuses, dust-proof cap, 18 AWG wire)][fuse-holder] | 1 pack (5) | 1 | $5.19 per pack | Amazon | Station battery tap: fuse on the + lead | ATM mini blade, IP65 cap, 18 AWG tinned copper; fuses not included. Rated −20 to 80 °C: don't flex the wire in deep cold (**verify** over a winter) |
 | [Straight Header - Female (PTH, 0.1in., 40-Pin) (PRT-00115)][prt-00115] | 1 | 0 | $1.95 | SparkFun | Spare | Bought in case mounting needed it; not used |
 | [Long Header - Male (PTH, 0.1in., 40-Pin) (PRT-10158)][prt-10158] | 1 | 0 | $3.50 | SparkFun | Spare | Bought in case mounting needed it; not used |
 | [2.54mm XH Connector Socket Kit with pre-Crimped Cable Wire 2/3/4/5/6/7 Pin Housing JST Adapter Cable Male and Female Compatible with JST-XH Connector (Connector&Socket)][xh-kit] | 1 variety pack | 4-pin sets as needed | $0.00 (on hand) | Amazon | Harness between breakout and RAK (J6 and J7) | Left over from an earlier project (bought 2021, $20.99 per pack); not counted |
@@ -152,6 +152,7 @@ One line per order.
 [rak-kit]: https://www.amazon.com/dp/B0DFMMTQZM
 [rj11-keystone]: https://www.amazon.com/dp/B0DZ29M2RF
 [pd-trigger]: https://www.amazon.com/dp/B0GTTTGJNX
+[fuse-holder]: https://www.amazon.com/dp/B08NX276VQ
 [rj11-pcb]: https://www.amazon.com/dp/B0F28NPKXM
 [barrel-jack]: https://www.amazon.com/dp/B0GGN5MWH5
 [transistor-kit]: https://www.amazon.com/dp/B07T61SY9Y
