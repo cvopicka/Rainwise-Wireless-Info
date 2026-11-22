@@ -3,12 +3,12 @@
 // straight with a small ring of melted plastic and doesn't spin or pull out.
 // Then set INSERT_HOLE in the enclosure designs to that size.
 // Top row: short insert (5.65 OD x 3.85 L). Bottom row: long insert (5.75 OD x 6.66 L).
-// First version (3.8-4.4 mm) was far too tight for these large-OD inserts; rule of thumb
-// is hole = OD minus 0.5-0.8 mm (or the smooth lead-in diameter), and FDM holes print
-// 0.1-0.3 mm undersize, so this range brackets about 4.9-5.2 mm.
+// Lead-in (smooth end) diameters: short 5.0, long 4.85. First coupon (3.8-4.4) was far
+// too tight; its 4.4 mm hole measured about 4.0 mm on this printer (about 0.4 mm
+// undersize, caliper tips read a little low), so drawn sizes here are about lead-in + 0.4.
 
-holes      = [4.8, 5.0, 5.2, 5.4];  // hole diameters to try, mm
-labels     = ["4.8", "5.0", "5.2", "5.4"];  // printed labels (str(4.0) would print "4")
+holes      = [5.0, 5.2, 5.4, 5.6];  // hole diameters to try, mm
+labels     = ["5.0", "5.2", "5.4", "5.6"];  // printed labels (str(4.0) would print "4")
 short_len  = 3.85;
 long_len   = 6.66;
 extra      = 1.0;    // depth past the insert, room for displaced plastic
