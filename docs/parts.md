@@ -66,6 +66,7 @@ Not bought for this project, so not counted in the total, but you need them to b
 | Wire strippers and flush cutters | Harness wires; trimming the breakout's bottom tails flush | |
 | PC with free USB ports | Flashing and monitoring the boards, logging | Two or three boards at a time is enough for every bench test |
 | M3 screws, nuts and threaded heat-set inserts | Printed enclosures (case-mag magnet mount, lids, brackets) | Inserts on hand in two sizes (knurl OD × length): 5.65 × 3.85 mm and 5.8 × 6.66 mm |
+| Jumper wires (breadboard / DuPont) | Bench hookups | |
 | Calipers | Measuring parts for the printed enclosures | |
 | 3D printer (here an Elegoo Neptune 4 Pro) | Receiver enclosures | Several fit-test revisions per design are normal |
 | Duplex (splitter) phone adapter | Measuring the Oracle link with the display still connected | |
@@ -100,7 +101,7 @@ Not bought yet; links and prices get filled in when ordered. Bought as kits so t
 | USB-C PD trigger board, 9 V (fixed or jumper-set) | Oracle box USB-C input | A spare is useful |
 | Panel-mount 5.5 × 2.1 mm DC barrel jack, center positive | Oracle box barrel input (original adapter) | |
 | [5PCS RJ11 6P4C CAT3 Telephone Keystone Jack with 4Pin Screw Terminal][rj11-keystone] (Jienk JT721), $8.99 per 5 | Oracle box connection to the display cable; snaps into a printed keystone cutout | Planned pick: screw terminals (no punch tool). Match terminals 1-4 to T1-T4 by continuity before connecting. Alternative: [Cermant RJ12 6P6C breakout board][rj11-pcb] ($14.49 per 5; compact, soldered header, pinout reported mirrored). Keeps the screw-terminal test jack free |
-| Breadboard + jumper wires | Bench trials before soldering | Skip if on hand |
+| Solderless breadboard, full size (830 points) | Bench trials of the inverter and power OR-ing before soldering | Jumper wires already on hand |
 | Countersunk neodymium magnet (size to match case-mag.stl; **verify** from the model) | Oracle receiver box, if based on the case-mag variant (sticks to a metal surface) | Optional |
 | 0.187" piggyback Faston terminals | Station battery tap | |
 | Waterproof inline ATM (mini blade) fuse holder + 1 A ATM fuses | Station battery tap | |
