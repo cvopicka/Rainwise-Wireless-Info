@@ -18,6 +18,13 @@ These end up installed: the station transmitter and its adapter, and the receive
 | [PW-D Control Buck Converter 6-24V to 5V 1.5A Step-Down Regulator Module Power Inverter Volt Stabilizer][buck] (pack of 4) | 1 pack (4) | 1 | $13.99 per pack | Amazon | Station: battery to 5 V for the RAK | |
 | [5 Pcs USB Type C Solderless Connector Screw Terminal Adapter Type C 2 Pin Connector USB-C Breakout Board 5V 3A Male to 2 Pin Terminal Block for Smart Device Power Charging Repair DIY][usbc-plug] | 1 pack (5) | TBD | $8.59 per pack | Amazon | Power into the RAK's USB-C without a cut cable | |
 | [RAK19003 Meshtastic Phone Backpack Case][nas-case] by Darkextratoasty (Printables, [CC BY 4.0][cc-by]) | 1 printed | 1 | $0 (filament on hand) | Printables (free model) | NAS receiver enclosure | Printed: case-plain-tall.stl + lid.stl. RAK19003 held by 3 M2.5 screws (included with the RAK kit); snap-on lid; hole for an SMA-to-U.FL antenna cable. Variants: case-mag (M3 nut + magnet), case-zip (zip-tie channel), tall versions, lid with 0.96" OLED cutout. CC BY allows remixes with credit, so it can be the base for the other receiver boxes |
+| Lonely Binary USB-C PD trigger board, 12-pack (full listing name **TBD**) | 1 pack (12) | 1 | $19.99 per pack | Amazon | Oracle box: asks a USB-C PD charger for 9 V | DIP switches set 5-20 V; set to 9 V, then fix the switches with glue or tape (20 V on T4 would likely damage the display). Test each board's output with the meter on arrival. Spares for future projects |
+| [5PCS RJ11 6P4C CAT3 Telephone Keystone Jack with 4Pin Screw Terminal][rj11-keystone] (Jienk JT721) | 1 pack (5) | 1 | $8.99 per pack | Amazon | Oracle box connection to the display cable; snaps into a printed keystone cutout | Screw terminals, no punch tool. Match terminals 1-4 to T1-T4 by continuity before connecting. Alternative considered: [Cermant RJ12 6P6C breakout board][rj11-pcb] |
+| [6Pcs 5.5x2.1mm DC Power Jack Threaded Female Panel Mount Barrel Connectors][barrel-jack] (Borsuer) | 1 pack (6) | 1 | $7.49 per pack | Amazon | Oracle box: input for the original 9 V adapter | 11 mm (7/16") panel hole; 20 cm 18 AWG pigtails; rated 36 V 7 A. Check red = center pin with the meter |
+| [BOJACK 10 Values 250 Pcs A1015 BC327 BC337 C1815 S8050 S8550 2N2222 2N2907 2N3904 2N3906 PNP NPN Power General Purpose Transistors Assortment Kit][transistor-kit] | 1 kit | 1 × 2N3904 | $8.99 | Amazon | Oracle box: inverter driving the display's data line (T2) | Reviews report occasional mislabeled or bad parts: check the 2N3904 with the meter's diode test before soldering |
+| [BOJACK 14 Value 240 pcs Diode Assortment Kit][diode-kit] (rectifier, fast recovery, Schottky, switching) | 1 kit | 2 × 1N5819 | $9.99 | Amazon | Oracle box: diode OR-ing of the barrel and USB-C 9 V inputs | 20 × 1N5819, 40 × 1N4148, plus 1N4001-4007, 1N5817, 1N5822 for future projects |
+| [BOJACK 50 Values 1350 Pcs Resistor Kit 0 Ohm-5.6M Ohm with 1% 1/4W Metal Film Resistors Assortment][resistor-kit] | 1 kit | a few | $12.99 | Amazon | Oracle box inverter; T2 level dividers | Thin leads; color bands hard to read on blue bodies, so keep values in their labeled bags |
+| VANTRONIK Waterproof Mini Inline Fuse Holder 18 Gauge 12-inch Long 5 Pack (link **TBD**) | 1 pack (5) | 1 | $5.19 per pack | Amazon | Station battery tap: fuse on the + lead | ATM mini blade, IP65 cap, 18 AWG tinned copper; fuses not included. Rated −20 to 80 °C: don't flex the wire in deep cold (**verify** over a winter) |
 | [Straight Header - Female (PTH, 0.1in., 40-Pin) (PRT-00115)][prt-00115] | 1 | 0 | $1.95 | SparkFun | Spare | Bought in case mounting needed it; not used |
 | [Long Header - Male (PTH, 0.1in., 40-Pin) (PRT-10158)][prt-10158] | 1 | 0 | $3.50 | SparkFun | Spare | Bought in case mounting needed it; not used |
 | [2.54mm XH Connector Socket Kit with pre-Crimped Cable Wire 2/3/4/5/6/7 Pin Housing JST Adapter Cable Male and Female Compatible with JST-XH Connector (Connector&Socket)][xh-kit] | 1 variety pack | 4-pin sets as needed | $0.00 (on hand) | Amazon | Harness between breakout and RAK (J6 and J7) | Left over from an earlier project (bought 2021, $20.99 per pack); not counted |
@@ -33,6 +40,9 @@ Bought for this project but staying on the bench.
 | [Goupchn SMD IC Test Hook Clips with Silicone Jumper Wires, 10 Colors][hooks] | 1 set | tool | $20.99 | Amazon | Clipping onto header pins and test points | |
 | [Waveshare UART Communication Board Supports XBee Connectivity][waveshare-xbee] (CP2102) | 1 | tool | $9.99 | Amazon | Reading the XBees on the PC (XCTU) | Bought 2024, earlier in the project |
 | [Pack of 10 pcs 500mA F0.5AL Fast-Blow Fuse 0.5A 0.5amp 250V Ceramic Fuses 0.2 x 0.79 inch / 5 x 20 mm (F0.5A Ceramic)][meter-fuse] | 1 pack (10) | 1 | $4.99 per pack | Amazon | Replacement for the multimeter's mA-range fuse (blown before the station current measurement) | Meter marking: 0.5A F250V, 5x20 mm ceramic. "L" = low breaking capacity: fine for this project's 6 V / 5 V circuits; use an "H" fuse if the meter is ever used on mains |
+| [BOJACK 3 Values 130 Pcs Solderless Breadboard 4 Pcs 830 Tie Points & 400 Tie Points & 126 Pcs Flexible Breadboard Jumper Wires][breadboard] | 1 kit | tool | $9.99 | Amazon | Bench trials of the inverter and power OR-ing before soldering | Power rails are split in the middle: bridge them or use one half |
+
+
 
 ## Weather station
 
@@ -66,7 +76,7 @@ Not bought for this project, so not counted in the total, but you need them to b
 | Wire strippers and flush cutters | Harness wires; trimming the breakout's bottom tails flush | |
 | PC with free USB ports | Flashing and monitoring the boards, logging | Two or three boards at a time is enough for every bench test |
 | M3 screws, nuts and threaded heat-set inserts | Printed enclosures (case-mag magnet mount, lids, brackets) | Inserts on hand in two sizes (knurl OD × length): 5.65 × 3.85 mm and 5.8 × 6.66 mm |
-| Jumper wires (breadboard / DuPont) | Bench hookups | |
+| Jumper wires (breadboard / DuPont) | Bench hookups | More came with the breadboard kit |
 | Crimp tool for insulated terminals | Piggyback Fastons on the station battery tap | |
 | Calipers | Measuring parts for the printed enclosures | |
 | 3D printer (here an Elegoo Neptune 4 Pro) | Receiver enclosures | Several fit-test revisions per design are normal |
@@ -92,22 +102,13 @@ Not bought for this project, so not counted in the total, but you need them to b
 | [Visual Studio Code][vscode] | Editing the code and docs; the PlatformIO and Claude Code extensions run inside it | Free |
 | [Claude Code][claude-code] (Anthropic) | AI coding partner: decoding the protocol, writing the firmware, logger and NAS service, the docs, and working through each bench test | Needs a paid Claude plan; not counted |
 
-## Still to order (planned, one combined order)
-
-Not bought yet; links and prices get filled in when ordered. Bought as kits so the Oracle capture result doesn't cause another order.
+## Still to order
 
 | Item | For | Notes |
 | --- | --- | --- |
-| Resistor assortment, 1/4 W | Analyzer input divider, inverter, pull-ups | |
-| Transistor + diode assortment (2N3904/2N2222, 1N4148) | Probable inverter to drive the Oracle's data line (T2 idles low, **verify** with a capture) | |
-| Schottky diodes, 1 A or more (e.g. 1N5819) | Oracle box: OR-ing the barrel and USB-C 9 V inputs so two plugged-in supplies can't feed each other | About 0.3-0.5 V drop |
-| USB-C PD trigger board, 9 V (fixed or jumper-set) | Oracle box USB-C input | A spare is useful |
-| Panel-mount 5.5 × 2.1 mm DC barrel jack, center positive | Oracle box barrel input (original adapter) | |
-| [5PCS RJ11 6P4C CAT3 Telephone Keystone Jack with 4Pin Screw Terminal][rj11-keystone] (Jienk JT721), $8.99 per 5 | Oracle box connection to the display cable; snaps into a printed keystone cutout | Planned pick: screw terminals (no punch tool). Match terminals 1-4 to T1-T4 by continuity before connecting. Alternative: [Cermant RJ12 6P6C breakout board][rj11-pcb] ($14.49 per 5; compact, soldered header, pinout reported mirrored). Keeps the screw-terminal test jack free |
-| Solderless breadboard, full size (830 points) | Bench trials of the inverter and power OR-ing before soldering | Jumper wires already on hand |
-| Countersunk neodymium magnet (size to match case-mag.stl; **verify** from the model) | Oracle receiver box, if based on the case-mag variant (sticks to a metal surface) | Optional |
-| 0.187" piggyback Faston terminals | Station battery tap | |
-| Waterproof inline ATM (mini blade) fuse holder + 1 A ATM fuses | Station battery tap | |
+| Piggyback Faston terminals, insulated, 18-22 AWG, **in the battery tab's size** | Station battery tap | Measure the tab first: about 4.75 mm = 0.187" (F1, what the Rainwise listing says), about 6.35 mm = 0.250" (F2). Stores mostly carry 0.250"; never use a 0.250" on a 0.187" tab. Buying locally |
+| ATM mini blade fuses, 1 A (2 A or 3 A also fine) | Station battery tap fuse holder | Mini, not regular (ATO/ATC) or low-profile. Buying locally |
+| Countersunk neodymium magnet (size to match case-mag.stl; **verify** from the model) | Oracle receiver box, if based on the case-mag variant | Optional |
 
 ## Shipping
 
@@ -122,15 +123,16 @@ One line per order.
 | Amazon | Logic analyzer, test hooks | $0.00 |
 | Amazon | Meter fuses | $0.00 |
 | Amazon (2024) | Waveshare XBee USB board | $0.00 |
+| Amazon (2026-11-21) | Oracle box and battery-tap parts, kits, breadboard (8 items) | $0.00 |
 
 ## Totals
 
 | | Amount |
 | --- | --- |
-| System parts | $179.31 |
-| Tools and test gear | $59.16 |
+| System parts | $252.94 |
+| Tools and test gear | $69.15 |
 | Shipping | $9.32 |
-| **Total spent** | **$247.79** |
+| **Total spent** | **$331.41** |
 
 ## References
 
@@ -141,6 +143,7 @@ One line per order.
 - [HiLetgo logic analyzer (Amazon)][logic], [Goupchn test hook clips (Amazon)][hooks]
 - [Waveshare XBee USB board (Amazon)][waveshare-xbee]
 - [Meter fuses (Amazon)][meter-fuse]
+- Oracle box and battery tap (Amazon): [RJ11 keystone][rj11-keystone], [barrel jacks][barrel-jack], [transistor kit][transistor-kit], [diode kit][diode-kit], [resistor kit][resistor-kit], [breadboard kit][breadboard]
 - [RAK19003 Meshtastic Phone Backpack Case (Printables)][nas-case], licensed [CC BY 4.0][cc-by]
 - Software: [PlatformIO][platformio], [pyserial][pyserial], [PulseView][pulseview], [Digi XCTU][xctu], [VS Code][vscode], [Claude Code][claude-code]
 - Rainwise: [MK-III RTI-LR][rw-mk3], [Oracle Multi-Display][rw-oracle], [IP-100][rw-ip100], [MK-III SLA battery][rw-battery]
@@ -149,6 +152,11 @@ One line per order.
 [rak-kit]: https://www.amazon.com/dp/B0DFMMTQZM
 [rj11-keystone]: https://www.amazon.com/dp/B0DZ29M2RF
 [rj11-pcb]: https://www.amazon.com/dp/B0F28NPKXM
+[barrel-jack]: https://www.amazon.com/dp/B0GGN5MWH5
+[transistor-kit]: https://www.amazon.com/dp/B07T61SY9Y
+[diode-kit]: https://www.amazon.com/dp/B07Q5FZR7X
+[resistor-kit]: https://www.amazon.com/dp/B07P3MFG5D
+[breadboard]: https://www.amazon.com/dp/B08Y59P6D1
 [nas-case]: https://www.printables.com/model/714895-rak19003-meshtastic-phone-backpack-case
 [cc-by]: https://creativecommons.org/licenses/by/4.0/
 [buck]: https://www.amazon.com/dp/B076P4C42B
