@@ -38,3 +38,6 @@ rainwise/docker-compose.local.yml
 
 # Generated from enclosures/*.scad (export with OpenSCAD)
 enclosures/*.stl
+
+# Local printouts of the docs (e.g. for the laptop)
+docs/*.pdf
