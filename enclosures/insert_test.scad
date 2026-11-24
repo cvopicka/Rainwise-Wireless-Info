@@ -6,6 +6,8 @@
 // Lead-in (smooth end) diameters: short 5.0, long 4.85. First coupon (3.8-4.4) was far
 // too tight; its 4.4 mm hole measured about 4.0 mm on this printer (about 0.4 mm
 // undersize, caliper tips read a little low), so drawn sizes here are about lead-in + 0.4.
+// RESULT 2026-11-23 (Neptune 4 Pro, PLA, 4 walls): long insert -> 5.4 mm drawn hole,
+// short insert -> 5.6 mm drawn hole. Use these as INSERT_HOLE in the enclosure designs.
 
 holes      = [5.0, 5.2, 5.4, 5.6];  // hole diameters to try, mm
 labels     = ["5.0", "5.2", "5.4", "5.6"];  // printed labels (str(4.0) would print "4")
