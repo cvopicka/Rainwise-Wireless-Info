@@ -16,6 +16,7 @@ Private, machine-specific details (IP addresses, elevation, location, radio netw
 | Path | What |
 | --- | --- |
 | `README.md` | Overview, byte map, tools, test plan (public) |
+| `private-git` | Git wrapper for the gitignored private files (separate `.git-private` database, private remote; `./private-git sync` commits and pushes). Remotes: `origin` = GitHub (public, push only when asked), `gitea` = private server (full history; deploy source) |
 | `docs/nas-service.md` | NAS logging service: data flow, settings, tables, TrueNAS install/update, example SQL (daily rain etc.), troubleshooting |
 | `docs/oracle-capture.md` | Standalone logic-analyzer procedure for the Oracle T2 data line (owner copies it to the laptop): install, permissions, divider, safety, results sheet |
 | `docs/parts.md` | Parts list: item names as on the seller's site, qty bought vs used, price paid, links, project total (owner wants prices kept) |

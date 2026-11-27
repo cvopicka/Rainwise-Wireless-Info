@@ -17,6 +17,9 @@ lora/.vscode/
 
 /Tools
 
+# Private-files git database (see private-git)
+/.git-private/
+
 # Private Claude Code notes (location, IPs, radio IDs)
 CLAUDE.local.md
 XBeeModInfo.md

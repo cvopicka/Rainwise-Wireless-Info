@@ -1,0 +1,19 @@
+#!/bin/sh
+# Git for this project's PRIVATE files: the ones .gitignore keeps out of the
+# public repo (local notes, firmware key, private compose, photos). They are
+# tracked in a separate git database, .git-private, whose remote is a private
+# server; the public repo never sees them. Usage:
+#   ./private-git sync            commit changes to the tracked private files and push
+#   ./private-git add -f <file>   start tracking a new private file (then sync)
+#   ./private-git <git command>   anything else, e.g. status, log
+cd "$(dirname "$0")" || exit 1
+g() { git --git-dir=.git-private --work-tree=. "$@"; }
+if [ "$1" = sync ]; then
+  g add -u
+  if g diff --cached --quiet; then echo "private files: no changes"; else
+    g commit -q -m "private files $(date +%Y-%m-%d)" && echo "private files: committed"
+  fi
+  g push -q origin main && echo "private files: pushed"
+else
+  g "$@"
+fi
