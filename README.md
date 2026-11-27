@@ -21,6 +21,7 @@ Recently I had a power failure at home.  When the power returned my Oracle displ
 | [docs/hardware.md](docs/hardware.md) | XBee settings, the Oracle display's RJ11 link and how to identify it, LoRa replacement plan, wiring diagrams, US radio rules |
 | [docs/oracle-capture.md](docs/oracle-capture.md) | Standalone procedure: capturing the Oracle box's data line with the logic analyzer (laptop setup, wiring, safety, results sheet) |
 | [docs/parts.md](docs/parts.md) | Parts bought for the LoRa replacement: where from, price paid, project total |
+| [docs/git-setup.md](docs/git-setup.md) | How the repo is stored: GitHub (public) vs the private Gitea server, the separate private-files repo (`private-git`), new-computer restore, planned NAS deploy |
 | [lora/README.md](lora/README.md) | RAK4631 firmware: radio settings, pins, building and flashing, bench test |
 
 ## Inspection
