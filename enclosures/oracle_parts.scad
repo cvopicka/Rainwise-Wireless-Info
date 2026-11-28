@@ -8,7 +8,11 @@ pd_l_usb      = 27.12;   // length including the USB-C receptacle's overhang
 pd_t          = 1.92;    // board thickness
 pd_usb_top    = 4.72;    // bottom of board to top of USB-C receptacle
 pd_part_h     = 3.2;     // top of board to top of the tallest chip
-// No mounting holes; only the output terminal holes. Mount on straight or
+pd_hdr_pitch  = 2.54;    // output header holes (2 pins)
+pd_term_pitch = 3.5;     // output screw-terminal holes (2 pins)
+// No mounting holes. Output (+/-) has two 2-hole footprints: header pins at
+// 2.54 mm pitch (measured ~2.42) and screw terminal at 3.5 mm pitch (measured
+// ~3.5). Only the 2.54 mm one fits perfboard. Mount on straight or
 // right-angle headers into perfboard, or in a printed slot.
 
 // Barrel jack (Borsuer, 5.5 x 2.1 mm): panel hole
