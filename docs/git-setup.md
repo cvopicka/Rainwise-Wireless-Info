@@ -50,11 +50,12 @@ Which one a plain `git push` uses is set per branch. This repo is set so that **
 
 | Command | Goes to |
 | --- | --- |
-| `git push` | Gitea (private): the everyday push, after commits |
+| **`git save`** | **The everyday one:** `git push` (public repo to Gitea), then `./private-git push` (private files to Gitea). Stops at the first failure. Never touches GitHub |
+| `git push` | Gitea (private): the public repo only |
 | `git push origin main` | GitHub (public): only when you decide to publish; run the [privacy check](#before-publishing-to-github) first |
 | `git pull` | GitHub (the branch's upstream); `git pull gitea main` reads Gitea |
 
-The setting is `git config branch.main.pushRemote gitea` ([Git – git config, `branch.<name>.pushRemote`][git-config]). Without it, a plain `git push` would go to the branch's upstream, `origin` (GitHub). Either way **a push can't leak the private files**: they aren't in this database at all (see [the private-files repo](#the-private-files-repo)). The risk is a private value committed *into* the public repo, which the next section guards against.
+`git save` is a repo-local git alias: `git config alias.save '!git push && ./private-git push'` (the `!` makes git run it as a shell command, from the repo's top folder ([Git – git config, `alias.*`][git-config])). The other setting is `git config branch.main.pushRemote gitea` ([Git – git config, `branch.<name>.pushRemote`][git-config]). Without it, a plain `git push` would go to the branch's upstream, `origin` (GitHub). Either way **a push can't leak the private files**: they aren't in this database at all (see [the private-files repo](#the-private-files-repo)). The risk is a private value committed *into* the public repo, which the next section guards against.
 
 Claude commits but never pushes; it tells you what to push.
 
@@ -187,6 +188,7 @@ Not tracked, on purpose: `Tools/` (the 686 MB XCTU installer, downloadable again
    ```
    git config core.hooksPath .githooks
    git config branch.main.pushRemote gitea
+   git config alias.save '!git push && ./private-git push'
    ```
 
    then copy the pattern list from `CLAUDE.local.md` into `.git/info/private-patterns`, one value per line. Install gitleaks 8.25 or newer ([gitleaks releases][gitleaks-rel]; verify the download's checksum against the release's checksums file).
