@@ -25,8 +25,12 @@ barrel_gap       = 1.0;    // unthreaded length, flange underside to first threa
 barrel_thread_l  = 7.4;    // threaded length
 barrel_body_l    = 5.0;    // narrower body behind the threads (contacts), before the solder lugs
 barrel_washer_t  = 1.4;    // tethered rubber dust-plug washer, under the flange
-// Grip = gap + thread - washer = 7.0 mm for wall + nut. The washer already covers
-// the unthreaded gap, so any wall thickness clamps. Plan a 3 mm wall at the jack.
+barrel_nut_t     = 2.5;    // nut thickness
+barrel_lockw_t   = 1.25;   // lock washer (inside, under the nut)
+// Grip = gap + thread - rubber washer = 7.0 mm for wall + lock washer + nut.
+// Max wall = 7.0 - 1.25 - 2.5 = 3.25 mm with the nut fully on the thread.
+// The rubber washer covers the unthreaded gap, so any thinner wall clamps.
+barrel_wall      = 2.5;    // wall at the jack: leaves ~0.75 mm of thread past the nut
 // Leave room outside for the plug to swing.
 
 // Heat-set M3 inserts: drawn hole sizes from insert_test.scad (2026-11-23)
