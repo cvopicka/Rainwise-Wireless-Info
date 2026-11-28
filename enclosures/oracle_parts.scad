@@ -21,8 +21,13 @@ barrel_thread_id = 9.5;    // root of threads
 barrel_flange_d  = 12.5;   // knurled flange on the outside of the panel
 barrel_nut_af    = 13.7;   // nut, across flats (across corners = af / cos 30 = 15.8)
 barrel_hole_d    = 11.4;   // drawn panel hole: thread OD + ~0.5 (this printer prints holes ~0.4-0.5 undersize)
-// Has a tethered rubber dust plug on a washer under the flange: counts toward
-// panel thickness; leave room outside for the plug to swing.
+barrel_gap       = 1.0;    // unthreaded length, flange underside to first thread
+barrel_thread_l  = 7.4;    // threaded length
+barrel_body_l    = 5.0;    // narrower body behind the threads (contacts), before the solder lugs
+barrel_washer_t  = 1.4;    // tethered rubber dust-plug washer, under the flange
+// Grip = gap + thread - washer = 7.0 mm for wall + nut. The washer already covers
+// the unthreaded gap, so any wall thickness clamps. Plan a 3 mm wall at the jack.
+// Leave room outside for the plug to swing.
 
 // Heat-set M3 inserts: drawn hole sizes from insert_test.scad (2026-11-23)
 insert_long_hole  = 5.4; // 5.75 OD x 6.66 L
