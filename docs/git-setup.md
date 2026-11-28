@@ -46,7 +46,7 @@ gitea   ssh://git@<gitea-host>:<ssh-port>/Code/Rainwise-Wireless-Info.git
 origin  git@github.com:<github-user>/Rainwise-Wireless-Info.git
 ```
 
-- `git push gitea main` sends your commits to the private server. Do this after every commit (Claude does it automatically).
+- `git push gitea main` sends your commits to the private server. Do this after every commit. Claude commits but never pushes; it tells you what to push.
 - `git push origin main` publishes to GitHub. Only when you decide. Before it, run the privacy scan (next section).
 - `git fetch gitea` / `git pull gitea main` get changes from the server, if you ever commit from another computer.
 
