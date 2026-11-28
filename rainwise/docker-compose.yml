@@ -25,7 +25,7 @@ services:
                                            # several receivers (one per frequency): /dev/rainwise,/dev/rainwise2
       BAUD: "9600"                         # ignored by the RAK's USB port; used by an XBee breakout
       UDP_PORT: "0"                        # network receiver input, off (see docs/nas-service.md)
-      XML_URL: http://192.168.1.1/status.xml   # your IP-100's address; "" to disable
+      XML_URL: http://192.0.2.10/status.xml   # your IP-100's address (192.0.2.x is a documentation placeholder, RFC 5737); "" to disable
       XML_INTERVAL: "60"
       DB_PATH: /data/rainwise.db
       STATUS_KEEP_DAYS: "0"                # station status (metadata) kept this many days; 0 = forever

@@ -1,0 +1,40 @@
+# Personal-details rules (emails, home-folder paths, private IPs, internal hostnames).
+# Kept separate from .gitleaks.toml: gitleaks' default allowlist hides some of these matches.
+# Values specific to this owner (location, hostnames, radio IDs) are NOT here: they
+# live in the untracked .git/info/private-patterns (see docs/git-setup.md).
+title = "Rainwise-Wireless-Info personal details"
+minVersion = "v8.25.0"
+
+[[rules]]
+id = "email-address"
+description = "Email address"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'''
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = ['''noreply@anthropic\.com''', '''noreply@github\.com''', '''git@github\.com''', '''@example\.(com|org|net)''']
+
+[[rules]]
+id = "personal-path"
+description = "Path inside a user's home folder"
+regex = '''(?:/home/[A-Za-z0-9._-]+/|/Users/[A-Za-z0-9._-]+/|[A-Za-z]:\\Users\\[A-Za-z0-9._-]+\\)'''
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = ['''/home/runner/''', '''/Users/runner/''', '''/Users/Shared/''', '''[/\\](example|user|you|runneradmin)[/\\]''']
+
+[[rules]]
+id = "private-ip"
+description = "Private network or CGNAT/VPN IP address"
+# 10/8, 192.168/16, 172.16/12, and 100.64/10 (carrier-grade NAT, used by VPNs such as Tailscale)
+regex = '''\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3})\b'''
+
+[[rules]]
+id = "internal-hostname"
+description = "Internal hostname"
+regex = '''\b[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:local|lan|home\.arpa|internal|localdomain)\b'''
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = ['''^CLAUDE\.local$''', '''^docker-compose\.local$''']
+
+# This file contains the patterns themselves.
+[[allowlists]]
+paths = ['''^\.gitleaks-personal\.toml$''']

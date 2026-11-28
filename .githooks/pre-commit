@@ -1,0 +1,22 @@
+#!/bin/sh
+# Pre-commit security scan: secrets, emails, personal paths, private hosts.
+# Never bypass this with --no-verify.
+set -eu
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+    echo "pre-commit: gitleaks is not installed, so the commit is blocked." >&2
+    exit 1
+fi
+
+gitleaks git --pre-commit --staged --redact --no-banner --config .gitleaks.toml
+gitleaks git --pre-commit --staged --redact --no-banner --config .gitleaks-personal.toml
+
+# Owner-specific patterns (hostnames, usernames, ...) live only in .git/info/private-patterns,
+# one fixed string per line. That file is never tracked.
+patterns="$(git rev-parse --git-dir)/info/private-patterns"
+if [ -s "$patterns" ]; then
+    if git diff --cached --no-color -U0 | grep '^+' | grep -v '^+++ ' | grep -i -q -F -f "$patterns"; then
+        echo "pre-commit: staged changes contain a private pattern from $patterns; commit blocked." >&2
+        exit 1
+    fi
+fi

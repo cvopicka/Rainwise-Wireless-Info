@@ -296,7 +296,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="rainwise_log.csv")
     ap.add_argument(
         "--xml-url",
-        default=os.environ.get("RAINWISE_XML_URL", "http://192.168.1.100/status.xml"),
+        default=os.environ.get("RAINWISE_XML_URL", "http://192.0.2.10/status.xml"),
         help="IP-100 status XML (or set RAINWISE_XML_URL)",
     )
     ap.add_argument("--xml-timeout", type=float, default=2.0)

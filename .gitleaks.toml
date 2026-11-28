@@ -1,0 +1,7 @@
+# Secret-detection rules: gitleaks defaults. Personal-details rules are in
+# .gitleaks-personal.toml; the pre-commit hook (.githooks/pre-commit) runs both.
+title = "Rainwise-Wireless-Info secrets"
+minVersion = "v8.25.0"
+
+[extend]
+useDefault = true
