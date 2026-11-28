@@ -15,8 +15,14 @@ pd_term_pitch = 3.5;     // output screw-terminal holes (2 pins)
 // ~3.5). Only the 2.54 mm one fits perfboard. Mount on straight or
 // right-angle headers into perfboard, or in a printed slot.
 
-// Barrel jack (Borsuer, 5.5 x 2.1 mm): panel hole
-barrel_hole_d = 11;      // from the listing; check the nut/thread with calipers
+// Borsuer panel barrel jack, 5.5 x 2.1 mm (measured 2026-11-28)
+barrel_thread_od = 10.8;   // outside of threads
+barrel_thread_id = 9.5;    // root of threads
+barrel_flange_d  = 12.5;   // knurled flange on the outside of the panel
+barrel_nut_af    = 13.7;   // nut, across flats (across corners = af / cos 30 = 15.8)
+barrel_hole_d    = 11.4;   // drawn panel hole: thread OD + ~0.5 (this printer prints holes ~0.4-0.5 undersize)
+// Has a tethered rubber dust plug on a washer under the flange: counts toward
+// panel thickness; leave room outside for the plug to swing.
 
 // Heat-set M3 inserts: drawn hole sizes from insert_test.scad (2026-11-23)
 insert_long_hole  = 5.4; // 5.75 OD x 6.66 L
