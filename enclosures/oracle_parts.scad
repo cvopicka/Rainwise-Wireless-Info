@@ -27,6 +27,8 @@ barrel_body_l    = 5.0;    // narrower body behind the threads (contacts), befor
 barrel_washer_t  = 1.4;    // tethered rubber dust-plug washer, under the flange
 barrel_nut_t     = 2.5;    // nut thickness
 barrel_lockw_t   = 1.25;   // lock washer (inside, under the nut)
+barrel_lockw_od  = 14.15;  // lock washer outside diameter
+barrel_pocket_d  = 18;     // inside clear zone: nut corners 15.8 + room for a nut driver/wrench
 // Grip = gap + thread - rubber washer = 7.0 mm for wall + lock washer + nut.
 // Max wall = 7.0 - 1.25 - 2.5 = 3.25 mm with the nut fully on the thread.
 // The rubber washer covers the unthreaded gap, so any thinner wall clamps.
