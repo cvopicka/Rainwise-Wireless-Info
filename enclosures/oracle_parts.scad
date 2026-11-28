@@ -1,0 +1,19 @@
+// Measured part dimensions for the Oracle receiver box (mm, owner's calipers).
+// include <oracle_parts.scad> from the enclosure design.
+
+// Lonely Binary USB-C PD trigger board (measured 2026-11-28)
+pd_w          = 11.71;   // board width
+pd_l          = 26.15;   // board length
+pd_l_usb      = 27.12;   // length including the USB-C receptacle's overhang
+pd_t          = 1.92;    // board thickness
+pd_usb_top    = 4.72;    // bottom of board to top of USB-C receptacle
+pd_part_h     = 3.2;     // top of board to top of the tallest chip
+// No mounting holes; only the output terminal holes. Mount on straight or
+// right-angle headers into perfboard, or in a printed slot.
+
+// Barrel jack (Borsuer, 5.5 x 2.1 mm): panel hole
+barrel_hole_d = 11;      // from the listing; check the nut/thread with calipers
+
+// Heat-set M3 inserts: drawn hole sizes from insert_test.scad (2026-11-23)
+insert_long_hole  = 5.4; // 5.75 OD x 6.66 L
+insert_short_hole = 5.6; // 5.65 OD x 3.85 L
