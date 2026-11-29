@@ -88,7 +88,7 @@ Not bought for this project, so not counted in the total, but you need them to b
 | Kapton or electrical tape | Insulating the underside of the station breakout from the station board | |
 | Filament: PLA for indoor boxes, PETG or ASA for anything near the station or in sun | Enclosures | |
 | Heat-shrink tubing | Insulating solder joints (battery tap, barrel jack pigtail, inverter) | |
-| Perfboard (here RadioShack 276-0148 "dual printed circuit board", solderable holes; size and hole pitch **verify** by measuring) | Final soldered inverter and diode OR-ing in the Oracle box | |
+| Perfboard (here RadioShack 276-0148 (SKU 276-148) "dual general-purpose printed circuit board": 1¾ × 3⅝ in (4.4 × 9.2 cm), 441 holes (213 + 228), snaps in half into two boards, takes two 20-pin ICs (so 0.1 in pitch), leads 0.38–0.81 mm, 22 AWG wire (package)) | Final soldered inverter and diode OR-ing in the Oracle box | |
 | Cable ties and peelable silicone | Strain relief; holding the XH plugs in (XH has no latch) | |
 | **Cables and power** | | |
 | USB-C **data** cables, one per board on the PC | Flashing and monitoring | A charge-only cable powers the board but the PC never sees it |
