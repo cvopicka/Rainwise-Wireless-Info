@@ -41,8 +41,9 @@ insert_short_hole = 5.6; // 5.65 OD x 3.85 L
 
 // RadioShack 276-0148 dual perfboard (package: 1-3/4 x 3-5/8 in = 44 x 92 mm;
 // snaps in half; takes 20-pin DIPs so 2.54 mm pitch). One half (~44 x 46 mm,
-// verify after snapping) is plenty for the inverter. Thickness: verify (~1.6).
+// verify after snapping) is plenty for the inverter.
 perf_w      = 44;
 perf_l      = 92;
 perf_half_l = 46;    // verify after snapping
 perf_pitch  = 2.54;
+perf_t      = 1.84;  // measured 2026-11-28
