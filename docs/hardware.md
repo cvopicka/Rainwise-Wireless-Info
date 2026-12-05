@@ -170,6 +170,13 @@ So the box doesn't just level-shift: its XBee receives at 9600 baud, and somethi
 
 Design consequences (verify): a RAK replacement for the box must pass T4 through to the display, can take its own power from T1 (which gives it the display's battery backup during outages, though a RAK draws more than the XBee box, so the batteries would last less than the manual's 20 hours), and probably needs an inverter on its TX line to drive T2.
 
+**Inverter bench test (2026-12-05, breadboard; not yet connected to the display):** one 2N3904 (common emitter): IN → 1 kΩ → base, emitter to GND, 470 Ω from collector to 3.3 V, OUT at the collector. Supply: a RAK19003's 3.3 V pin (J6), RAK on USB.
+
+- Transistors: three from the kit checked with the meter's diode test (B-E 0.70 V, B-C 0.69 V, reverse and C-E open), all good NPNs, pinout E-B-C with the flat face forward ([onsemi 2N3904][2n3904]).
+- DC: IN open → OUT 3.342 V; IN at 3.3 V → OUT 23 mV; IN at GND → OUT 3.3 V. It follows its input, no latching.
+- 4800 baud: a recorded 32-byte packet (CRC valid) sent every 2 s from a 3.3 V USB-serial adapter (SparkFun DEV-15096) into IN, logic analyzer on IN and OUT. OUT is the mirror image of IN (idles low, like the Oracle's T2), and PulseView's UART decoder gave the same bytes on IN (Invert RX = no) and OUT (Invert RX = yes).
+- Still open: OUT's high level is 3.3 V. Whether the display accepts 3.3 V depends on T2's high level from the original box (**verify**, divider measurement). The circuit draws about 7 mA through the 470 Ω while OUT is low. While the RAK boots, its TX pin floats and OUT goes high briefly, so the display may see one bad byte at power-up (harmless, **verify** on the display).
+
 ### Identifying the link with a meter
 
 Box powered and connected to the display. First find ground: the RJ11 pin with 0 Ω (continuity) to the minus side of the 9 V adapter, with power off. Then, powered, measure every other pin to that ground. Because packets arrive every 2 s, an analog meter's needle will twitch on data lines, which is a quick way to spot them.
@@ -384,6 +391,7 @@ flowchart LR
 - [Diodes Inc. – MMBZ52xxB datasheet][mmbz5230b] (PDF, via Jameco) and [SMD marking code database][smd-kg5]: marking KG5 = MMBZ5230B, 4.7 V Zener (receiver board D1).
 - [TI – MAX232][max232]: RS-232 driver/receiver on the older data-logger board.
 - [TI – SN74LVC1T45][lvc1t45]: single-bit dual-supply level translator, one candidate for U4 (unconfirmed).
+- [onsemi – 2N3904 datasheet][2n3904]: NPN switching transistor used in the Oracle box inverter; TO-92 pinout and saturation voltage.
 - [Analog Devices – MAX3485][max3485]: 3.3 V RS-485/RS-422 transceiver used on many ready-made modules.
 - [Meshtastic – Seeed XIAO ESP32S3 + Wio-SX1262][xiao-wio]
 - [SparkFun – XBee breakout][sf-xbee-bob] and [2 mm XBee header][sf-2mm-header]: plugging into the station's XBee socket without a custom board.
@@ -437,3 +445,4 @@ flowchart LR
 [lvc1t45]: https://www.ti.com/product/SN74LVC1T45
 [rak4631]: https://docs.rakwireless.com/product-categories/wisblock/rak4631/datasheet/
 [xiao-wio]: https://meshtastic.org/docs/hardware/devices/seeed-studio/esp32-sx1262-kit/
+[2n3904]: https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf
